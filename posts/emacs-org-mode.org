@@ -263,6 +263,108 @@ We have access to the outside world too, for example, get the list of =*.el= fil
 | custom-vars.el | 0.8 KiB  |
 | init.el        | 43.4 KiB |
 
+** gnuplot
+
+The homepage: http://www.gnuplot.info/
+Install on Mac with ~brew install gnuplot~
+Documentation is [[http://www.gnuplot.info/docs/Overview.html][here]], [[http://www.gnuplot.info/docs_4.0/gpcard.pdf][quick reference]] and [[https://gnuplot.sourceforge.net/demo/][demos]].
+
+Emacs configuration:
+#+begin_src emacs-lisp
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((python . t)
+   ;; brew install gnuplot
+   (gnuplot . t)
+   (shell . t)))
+
+(use-package gnuplot
+  :ensure t)
+#+end_src
+[[file:~/.emacs.conf/init-org-mode.el]]
+
+Usage example:
+
+#+BEGIN_EXAMPLE
+#+BEGIN_SRC gnuplot :file images/gnuplot-demo.png :term pngcairo size 1000,700 font Arial,12 :exports both
+    set title "Big O Time Complexity Comparison" font 'Arial,16'
+    set xlabel "Input Size (n)"
+    set ylabel "Operations / Time"
+
+    # Set range for X and Y axis
+    set xrange [1:20]
+    set yrange [0:100]
+
+    # Increase sampling to 500
+    set samples 500
+
+    # Configure the legend
+    set key top right box opaque spacing 1.3
+
+    # Define Big O complexity functions
+    O_1(x)      = 1
+    O_logn(x)   = log(x) / log(2)       # Base-2 logarithm
+    O_n(x)      = x
+    O_nlogn(x)  = x * (log(x) / log(2))
+    O_n2(x)     = x**2
+    O_2n(x)     = 2**x
+    O_fact(x)   = gamma(x + 1)          # Continuous equivalent of x!
+
+
+    # Plot all curves with distinct colors and line widths
+    plot O_1(x)     title "O(1) - Constant"       lw 2.5 lc rgb "#2b83ba", \
+         O_logn(x)  title "O(log n) - Logarithmic" lw 2.5 lc rgb "#66c2a5", \
+         O_n(x)     title "O(n) - Linear"         lw 2.5 lc rgb "#abdda4", \
+         O_nlogn(x) title "O(n log n) - Linearithmic" lw 2.5 lc rgb "#fdae61", \
+         O_n2(x)    title "O(n^2) - Quadratic"    lw 2.5 lc rgb "#f46d43", \
+         O_2n(x)    title "O(2^n) - Exponential"  lw 2.5 lc rgb "#d53e4f", \
+         O_fact(x)  title "O(n!) - Factorial"     lw 2.5 lc rgb "#9e0142"
+#+END_SRC
+
+#+RESULTS:
+[[file:images/gnuplot-demo.png]]
+#+END_EXAMPLE
+
+Execute the code block with ~M-x org-babel-execute-src-block~, the output goes into the following ~#+RESULTS~ block (and show the output with ~M-x org-link-preview~:
+
+#+BEGIN_SRC gnuplot :file images/gnuplot-demo.png :term pngcairo size 1000,700 font Arial,12 :exports both
+    set title "Big O Time Complexity Comparison" font 'Arial,16'
+    set xlabel "Input Size (n)"
+    set ylabel "Operations / Time"
+
+    # Set range for X and Y axis
+    set xrange [1:20]
+    set yrange [0:100]
+
+    # Increase sampling to 500
+    set samples 500
+
+    # Configure the legend
+    set key top right box opaque spacing 1.3
+
+    # Define Big O complexity functions
+    O_1(x)      = 1
+    O_logn(x)   = log(x) / log(2)       # Base-2 logarithm
+    O_n(x)      = x
+    O_nlogn(x)  = x * (log(x) / log(2))
+    O_n2(x)     = x**2
+    O_2n(x)     = 2**x
+    O_fact(x)   = gamma(x + 1)          # Continuous equivalent of x!
+
+
+    # Plot all curves with distinct colors and line widths
+    plot O_1(x)     title "O(1) - Constant"       lw 2.5 lc rgb "#2b83ba", \
+         O_logn(x)  title "O(log n) - Logarithmic" lw 2.5 lc rgb "#66c2a5", \
+         O_n(x)     title "O(n) - Linear"         lw 2.5 lc rgb "#abdda4", \
+         O_nlogn(x) title "O(n log n) - Linearithmic" lw 2.5 lc rgb "#fdae61", \
+         O_n2(x)    title "O(n^2) - Quadratic"    lw 2.5 lc rgb "#f46d43", \
+         O_2n(x)    title "O(2^n) - Exponential"  lw 2.5 lc rgb "#d53e4f", \
+         O_fact(x)  title "O(n!) - Factorial"     lw 2.5 lc rgb "#9e0142"
+#+END_SRC
+
+#+RESULTS:
+[[file:images/gnuplot-demo.png]]
+
 * Clocking
 :LOGBOOK:
 CLOCK: [2026-09-20 Sun 17:00]--[2026-09-20 Sun 17:08] =>  0:08
@@ -547,7 +649,6 @@ My notes based on the "How I org in 2023" article:
 + [[https://willvaughn.org/articles/vp-of-emacs-a-personal-wiki-in-plain-text/][VP of Emacs: A Personal Wiki In Plain Text]]
 + [[https://github.com/hasu/notdeft][NotDeft]]: Emacs package for searching and managing collections of plain text note files.
   + It features efficient, local, Xapian engine based search over potentially very large numbers of note files
-
 
 * Reference
 
