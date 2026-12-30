@@ -459,6 +459,10 @@ Totally free, don't need to buy anything just a computer.
 ** Mini Pupper: Open-Source,ROS Robot Dog Kit | [[https://www.indiegogo.com/projects/mini-pupper-open-source-ros-robot-dog-kit#/][Indiegogo]]           :folded:
 + [[https://web.archive.org/web/20200503153025/https://stanfordstudentrobotics.org/pupper?utm_source=pocket_mylist][Pupper — Stanford Student Robotics]]
 + mangdangroboticsclub/QuadrupedRobot: [[https://github.com/mangdangroboticsclub/mini_pupper][Open-Source,ROS Robot Dog Kit]]
+** Fibonacci LED
++ [[https://www.evilgeniuslabs.org/why-fibonacci][Why Fibonacci?]]
+  The LED grid based on Fibbonaci numbers, where you can always add "one more" light.
+  Beautiful visualizations.
 ** chvmp/champ: [[https://github.com/chvmp/champ][𓃡 Quadruped Robot based on MIT Cheetah I]]
 ** ZX Spectrum Next on the Internet: [[https://retrogamecoders.com/zx-spectrum-next-on-the-internet-xberry-pi-esp01-and-pi-zero-upgrades/][Xberry Pi ESP01 and Pi Zero Upgrades - Retro Game Coders]]
 [[file:images/clipboard-20261107T142937.png]]
